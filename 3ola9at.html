@@ -1,0 +1,782 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PR Connect DZ | منصة العلاقات العامة الرقمية</title>
+    <meta name="description" content="منصة رقمية متكاملة للعلاقات العامة وإدارة السمعة الرقمية - ولاية البيض">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Chart.js for AI Data Visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* ==================== VARIABLES & THEME ==================== */
+        :root {
+            --primary-color: #1a56db;
+            --primary-dark: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary-color: #0f172a;
+            --accent-color: #06b6d4;
+            --ai-color: #8b5cf6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+            --text-color: #1e293b;
+            --text-light: #64748b;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --header-bg: rgba(255, 255, 255, 0.95);
+            --border-color: #e2e8f0;
+            --tech-gradient: linear-gradient(135deg, #1a56db 0%, #06b6d4 100%);
+            --ai-gradient: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+            --radius: 12px;
+            --radius-lg: 20px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Dark Mode Theme */
+        .dark-mode {
+            --text-color: #f1f5f9;
+            --text-light: #94a3b8;
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --header-bg: rgba(15, 23, 42, 0.95);
+            --border-color: #334155;
+        }
+
+        /* ==================== GLOBAL STYLES ==================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section { padding: 80px 0; }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            font-weight: 800;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--tech-gradient);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ==================== HEADER & NAV ==================== */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: var(--header-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--primary-color); }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border-radius: var(--radius);
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--tech-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(26, 86, 219, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 86, 219, 0.4);
+        }
+
+        .btn-ai {
+            background: var(--ai-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+        
+        .btn-ai:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            padding: 160px 0 100px;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(26, 86, 219, 0.05) 0%, transparent 70%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            background: var(--tech-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        /* ==================== AI DASHBOARD SIMULATOR (THE CORE VALUE) ==================== */
+        .ai-simulator {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            margin-top: -40px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            position: relative;
+            z-index: 10;
+        }
+
+        .ai-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .ai-header i {
+            font-size: 2rem;
+            color: var(--ai-color);
+            margin-bottom: 10px;
+        }
+
+        .ai-search-box {
+            display: flex;
+            gap: 10px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .ai-search-box input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        .ai-search-box input:focus {
+            border-color: var(--ai-color);
+            outline: none;
+        }
+
+        /* AI Results Grid */
+        .ai-results {
+            display: none; /* Hidden until search */
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .ai-widget {
+            background: var(--bg-color);
+            padding: 20px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .ai-widget h3 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sentiment-score {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .crisis-alert {
+            padding: 15px;
+            border-radius: var(--radius);
+            margin-top: 10px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .crisis-safe { background: rgba(16, 185, 129, 0.1); color: var(--success-color); }
+        .crisis-warn { background: rgba(245, 158, 11, 0.1); color: var(--warning-color); }
+        .crisis-danger { background: rgba(239, 68, 68, 0.1); color: var(--error-color); }
+
+        /* Loader */
+        .ai-loader {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--border-color);
+            border-top-color: var(--ai-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        /* ==================== SERVICES & PRICING ==================== */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(26, 86, 219, 0.1);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin: 0 auto 20px;
+        }
+
+        .price-tag {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin: 15px 0;
+            direction: ltr;
+        }
+        
+        .package-features {
+            list-style: none;
+            margin: 20px 0;
+            text-align: right;
+        }
+        
+        .package-features li {
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .package-features li i { color: var(--success-color); }
+
+        /* ==================== TEAM (Specialists) ==================== */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .team-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        .team-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid var(--primary-light);
+        }
+        .team-card h3 { color: var(--primary-color); margin-bottom: 5px; }
+        .team-card p { font-size: 0.9rem; color: var(--text-light); }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background: var(--secondary-color);
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: 60px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-grid h3 { color: var(--accent-color); margin-bottom: 20px; }
+        .footer-grid p, .footer-grid li { color: #cbd5e1; }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Animations */
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+            .ai-results { grid-template-columns: 1fr; }
+            .ai-search-box { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-project-diagram"></i>
+                PR Connect DZ
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#ai-demo">الذكاء الاصطناعي</a></li>
+                <li><a href="#services">الخدمات</a></li>
+                <li><a href="#packages">الباقات</a></li>
+                <li><a href="#team">فريق العمل</a></li>
+            </ul>
+            <div class="header-actions">
+                <button class="btn btn-primary" onclick="document.getElementById('packages').scrollIntoView()">اشترك الآن</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>إدارة السمعة الرقمية بذكاء اصطناعي</h1>
+            <p>منصة رقمية متكاملة (SaaS) للعلاقات العامة، تجمع بين التقنية وفن الاتصال الاستراتيجي. نساعد المؤسسات والشركات الناشئة في بناء ثقة مستدامة مع الجمهور وإدارة الأزمات استباقياً.</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="#ai-demo" class="btn btn-ai"><i class="fas fa-robot"></i> جرب لوحة الذكاء الاصطناعي</a>
+                <a href="#services" class="btn btn-primary" style="background: transparent; color: var(--primary-color); border: 2px solid var(--primary-color); box-shadow: none;">استكشف الخدمات</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Dashboard Simulator (Proof of Concept for Committee) -->
+    <section id="ai-demo" style="position: relative; z-index: 20; padding-bottom: 80px;">
+        <div class="container">
+            <div class="ai-simulator">
+                <div class="ai-header">
+                    <i class="fas fa-brain"></i>
+                    <h2>لوحة قياس السمعة الرقمية (نسخة تجريبية للجنة)</h2>
+                    <p>أدخل اسم مؤسسة أو علامة تجارية لتحليل سمعتها الرقمية في الوقت الفعلي باستخدام خوارزمياتنا</p>
+                </div>
+
+                <div class="ai-search-box">
+                    <input type="text" id="brandInput" placeholder="مثال: اتصالات الجزائر، موبيليس، أو اسم شركتك الناشئة...">
+                    <button class="btn btn-ai" onclick="simulateAIAnalysis()" style="font-size: 1.1rem; padding: 0 30px;">تحليل <i class="fas fa-search"></i></button>
+                </div>
+
+                <!-- Loader -->
+                <div class="ai-loader" id="aiLoader">
+                    <div class="spinner"></div>
+                    <h3>جاري جمع البيانات من وسائل التواصل والمواقع الإخبارية...</h3>
+                    <p style="color: var(--text-light)">يتم الآن تطبيق خوارزميات معالجة اللغات الطبيعية (NLP)</p>
+                </div>
+
+                <!-- Results -->
+                <div class="ai-results" id="aiResults">
+                    <!-- Widget 1: Sentiment Analysis -->
+                    <div class="ai-widget">
+                        <h3><i class="fas fa-chart-pie" style="color: var(--primary-color)"></i> تحليل المشاعر</h3>
+                        <canvas id="sentimentChart" width="100" height="100"></canvas>
+                        <div class="sentiment-score" id="scoreText" style="color: var(--success-color)">85%</div>
+                        <p style="text-align: center; color: var(--text-light)">مؤشر الإيجابية</p>
+                    </div>
+
+                    <!-- Widget 2: Crisis Management -->
+                    <div class="ai-widget">
+                        <h3><i class="fas fa-shield-alt" style="color: var(--error-color)"></i> المراقبة والأزمات</h3>
+                        <div id="crisisStatus">
+                            <!-- Dynamic Content -->
+                        </div>
+                        <h4 style="margin-top: 20px; font-size: 0.9rem;">أحدث الإشارات (Mentions):</h4>
+                        <ul style="list-style: none; margin-top: 10px; font-size: 0.85rem;" id="mentionsList">
+                            <!-- Dynamic Content -->
+                        </ul>
+                    </div>
+
+                    <!-- Widget 3: AI PR Recommendation -->
+                    <div class="ai-widget">
+                        <h3><i class="fas fa-magic" style="color: var(--ai-color)"></i> توصيات المساعد الذكي</h3>
+                        <div style="background: rgba(139, 92, 246, 0.1); padding: 15px; border-radius: 8px; font-size: 0.9rem; line-height: 1.8; border-right: 3px solid var(--ai-color);" id="aiRecommendation">
+                            <!-- Dynamic Content -->
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px; padding: 8px; font-size: 0.9rem;" onclick="alert('في النسخة الكاملة، يقوم النظام بتوليد خطة استجابة PDF كاملة.')">توليد خطة استجابة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services" style="background: var(--card-bg);">
+        <div class="container">
+            <h2 class="section-title">خدماتنا (Production)</h2>
+            <p style="text-align: center; margin-bottom: 40px; max-width: 600px; margin-inline: auto;">نقدم خدمات متكاملة تبدأ من التدقيق الرقمي وصولاً إلى التنفيذ وإصدار تقارير KPIs.</p>
+            
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>إدارة السمعة الرقمية</h3>
+                    <p>مراقبة 24/7، تحليل المشاعر، واكتشاف الأزمات مبكراً باستخدام تقنيات الذكاء الاصطناعي.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-bullhorn"></i></div>
+                    <h3>حملات العلاقات العامة</h3>
+                    <p>تصميم وتنفيذ حملات PR رقمية متكاملة لتعزيز حضور المؤسسات والشركات الناشئة.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-pen-nib"></i></div>
+                    <h3>إنتاج المحتوى الاتصالي</h3>
+                    <p>صناعة محتوى احترافي (فيديو، تصميم، نصوص) يتناسب مع الهوية البصرية للعميل.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="section" id="packages">
+        <div class="container">
+            <h2 class="section-title">باقات الاشتراك (SaaS)</h2>
+            <p style="text-align: center; margin-bottom: 40px;">أسعار مرنة مدروسة خصيصاً للسوق الجزائري (SMEs & Startups).</p>
+            
+            <div class="grid-3">
+                <!-- Basic Package -->
+                <div class="card">
+                    <h3>الباقة الأساسية</h3>
+                    <p style="color: var(--text-light)">مثالية للشركات الناشئة والمشاريع الصغيرة</p>
+                    <div class="price-tag">20,000 د.ج <span style="font-size: 1rem; color: var(--text-light)">/ شهر</span></div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check"></i> لوحة تحكم Dashboard أساسية</li>
+                        <li><i class="fas fa-check"></i> إدارة حسابات التواصل الاجتماعي</li>
+                        <li><i class="fas fa-check"></i> إنتاج محتوى دوري (صور/نصوص)</li>
+                        <li><i class="fas fa-check"></i> تقرير أداء شهري</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 20px; background: transparent; color: var(--primary-color); border: 1px solid var(--primary-color);">اختيار الباقة</button>
+                </div>
+
+                <!-- Advanced Package -->
+                <div class="card" style="border: 2px solid var(--ai-color); transform: scale(1.05); position: relative;">
+                    <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--ai-gradient); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">الأكثر طلباً</div>
+                    <h3>الباقة المتقدمة</h3>
+                    <p style="color: var(--text-light)">للمؤسسات الباحثة عن حضور قوي وإدارة أزمات</p>
+                    <div class="price-tag">60,000 د.ج <span style="font-size: 1rem; color: var(--text-light)">/ شهر</span></div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check"></i> <b>كل ميزات الباقة الأساسية</b></li>
+                        <li><i class="fas fa-check"></i> أدوات تحليل السمعة بالذكاء الاصطناعي</li>
+                        <li><i class="fas fa-check"></i> إدارة الأزمات الإعلامية استباقياً</li>
+                        <li><i class="fas fa-check"></i> مؤشرات أداء (KPIs) في الوقت الحقيقي</li>
+                        <li><i class="fas fa-check"></i> استشارات اتصال فردية مخصصة</li>
+                    </ul>
+                    <button class="btn btn-ai" style="width: 100%; margin-top: 20px;">اختيار الباقة</button>
+                </div>
+
+                <!-- Custom Services -->
+                <div class="card">
+                    <h3>خدمات حسب الطلب</h3>
+                    <p style="color: var(--text-light)">دفع حسب الخدمة للمناسبات الخاصة</p>
+                    <div class="price-tag" style="font-size: 1.4rem;">حسب الاحتياج</div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-video"></i> فيديو احترافي قصير (15,000 د.ج)</li>
+                        <li><i class="fas fa-camera"></i> تغطية إعلامية ميدانية (25,000 د.ج)</li>
+                        <li><i class="fas fa-chalkboard-teacher"></i> دورات تدريبية (30,000 د.ج)</li>
+                        <li><i class="fas fa-project-diagram"></i> حملة PR رقمية (حتى 150,000 د.ج)</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 20px; background: transparent; color: var(--primary-color); border: 1px solid var(--primary-color);">طلب تسعيرة</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="section" id="team" style="background: var(--card-bg);">
+        <div class="container">
+            <h2 class="section-title">فريق العمل والإشراف</h2>
+            <p style="text-align: center; margin-bottom: 40px;">فريق متكامل من المتخصصين في علوم الإعلام والاتصال وتطوير الويب.</p>
+            
+            <h3 style="text-align: center; margin-bottom: 20px; color: var(--primary-color);">فريق الإشراف الأكاديمي</h3>
+            <div class="team-grid" style="justify-content: center; margin-bottom: 40px; display: flex;">
+                <div class="team-card" style="width: 250px;">
+                    <i class="fas fa-user-tie" style="font-size: 3rem; color: var(--text-light); margin-bottom: 15px;"></i>
+                    <h3>د. بوسالم أبو بكر</h3>
+                    <p>المشرف الرئيسي - علوم الإعلام والاتصال</p>
+                </div>
+                <div class="team-card" style="width: 250px;">
+                    <i class="fas fa-user-tie" style="font-size: 3rem; color: var(--text-light); margin-bottom: 15px;"></i>
+                    <h3>د. هدروق لحسن</h3>
+                    <p>المشرف المساعد - علوم الإعلام والاتصال</p>
+                </div>
+            </div>
+
+            <h3 style="text-align: center; margin-bottom: 20px; color: var(--primary-color);">مؤسسو المشروع</h3>
+            <div class="team-grid">
+                <div class="team-card">
+                    <i class="fas fa-user-circle" style="font-size: 3rem; color: var(--accent-color); margin-bottom: 15px;"></i>
+                    <h3>آيت أميرات أمينة</h3>
+                    <p>إدارة السمعة الرقمية وتحليل الجمهور</p>
+                </div>
+                <div class="team-card">
+                    <i class="fas fa-user-circle" style="font-size: 3rem; color: var(--accent-color); margin-bottom: 15px;"></i>
+                    <h3>جلجلي نورالدين</h3>
+                    <p>إدارة الحملات واستراتيجية الاتصال</p>
+                </div>
+                <div class="team-card">
+                    <i class="fas fa-user-circle" style="font-size: 3rem; color: var(--accent-color); margin-bottom: 15px;"></i>
+                    <h3>عثماني سعيد</h3>
+                    <p>إدارة الأزمات الإعلامية</p>
+                </div>
+                <div class="team-card">
+                    <i class="fas fa-user-circle" style="font-size: 3rem; color: var(--accent-color); margin-bottom: 15px;"></i>
+                    <h3>عدادي فاطمة</h3>
+                    <p>إنتاج المحتوى الرقمي</p>
+                </div>
+                <div class="team-card">
+                    <i class="fas fa-laptop-code" style="font-size: 3rem; color: var(--ai-color); margin-bottom: 15px;"></i>
+                    <h3>قدوري محمد</h3>
+                    <p>برمجة وتطوير المنصة (Dashboards & AI)</p>
+                </div>
+                <div class="team-card">
+                    <i class="fas fa-user-circle" style="font-size: 3rem; color: var(--accent-color); margin-bottom: 15px;"></i>
+                    <h3>مقدم فتيحة</h3>
+                    <p>الاستشارات والعلاقة مع العملاء</p>
+                </div>
+                <div class="team-card">
+                    <i class="fas fa-user-circle" style="font-size: 3rem; color: var(--accent-color); margin-bottom: 15px;"></i>
+                    <h3>مولاي سليمان</h3>
+                    <p>التسويق والشراكات</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>PR Connect DZ</h3>
+                    <p>مشروع مؤسسة ناشئة وفق القرار 1275. منصة رقمية متكاملة للعلاقات العامة وإدارة السمعة الرقمية، انطلاقاً من ولاية البيض لدعم المؤسسات الناشئة والصغيرة في الجزائر.</p>
+                </div>
+                <div>
+                    <h3>تواصل معنا</h3>
+                    <ul style="list-style: none; line-height: 2;">
+                        <li><i class="fas fa-map-marker-alt"></i> الحاضنة الجامعية - ولاية البيض، الجزائر</li>
+                        <li><i class="fas fa-envelope"></i> PRCONNECTDZ@GMAIL.COM</li>
+                        <li><i class="fas fa-phone"></i> +213 659 670 939 / +213 667 377 206</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PR Connect DZ. جميع الحقوق محفوظة لطلبة جامعة البيض (الإصدار 1.0)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Dashboard Logic -->
+    <script>
+        let sentimentChartInstance = null;
+
+        function simulateAIAnalysis() {
+            const brand = document.getElementById('brandInput').value.trim();
+            if(!brand) {
+                alert("الرجاء إدخال اسم مؤسسة أو علامة تجارية للتحليل.");
+                return;
+            }
+
+            // Hide results, show loader
+            document.getElementById('aiResults').style.display = 'none';
+            document.getElementById('aiLoader').style.display = 'block';
+
+            // Simulate API request delay (2.5 seconds)
+            setTimeout(() => {
+                document.getElementById('aiLoader').style.display = 'none';
+                document.getElementById('aiResults').style.display = 'grid';
+                
+                generateDashboardData(brand);
+            }, 2500);
+        }
+
+        function generateDashboardData(brand) {
+            // Generate random but realistic data for demonstration
+            const isGood = Math.random() > 0.3; // 70% chance of good reputation
+            
+            const pos = isGood ? Math.floor(Math.random() * 30) + 60 : Math.floor(Math.random() * 30) + 10; // 60-90 or 10-40
+            const neg = isGood ? Math.floor(Math.random() * 15) : Math.floor(Math.random() * 40) + 40; // 0-15 or 40-80
+            const neu = 100 - pos - neg;
+
+            // 1. Update Chart
+            updateChart(pos, neu, neg);
+            
+            // Score Text
+            const scoreElement = document.getElementById('scoreText');
+            scoreElement.innerText = pos + '%';
+            scoreElement.style.color = pos > 50 ? 'var(--success-color)' : 'var(--error-color)';
+
+            // 2. Crisis Alert
+            const crisisContainer = document.getElementById('crisisStatus');
+            if (neg > 40) {
+                crisisContainer.innerHTML = `<div class="crisis-alert crisis-danger"><i class="fas fa-exclamation-triangle"></i> خطر أزمة إعلامية محتملة! نشاط سلبي مرتفع.</div>`;
+            } else if (neg > 15) {
+                crisisContainer.innerHTML = `<div class="crisis-alert crisis-warn"><i class="fas fa-info-circle"></i> تنبيه: بعض المراجعات السلبية تتطلب التدخل.</div>`;
+            } else {
+                crisisContainer.innerHTML = `<div class="crisis-alert crisis-safe"><i class="fas fa-check-circle"></i> الوضع آمن. السمعة الرقمية مستقرة.</div>`;
+            }
+
+            // Mentions
+            const mentions = document.getElementById('mentionsList');
+            mentions.innerHTML = `
+                <li style="margin-bottom: 8px;"><i class="fab fa-facebook" style="color: #1877F2;"></i> تعليق جديد حول "${brand}" في مجموعة محلية ${pos > 50 ? '(إيجابي)' : '(سلبي)'}</li>
+                <li style="margin-bottom: 8px;"><i class="fas fa-globe" style="color: #64748b;"></i> مقال إخباري يذكر "${brand}" في موقع جزائري (محايد)</li>
+                <li><i class="fab fa-linkedin" style="color: #0A66C2;"></i> إشارة من محترف في القطاع لـ "${brand}" (إيجابي)</li>
+            `;
+
+            // 3. AI Recommendation Text
+            const rec = document.getElementById('aiRecommendation');
+            if(isGood) {
+                rec.innerHTML = `<strong>تحليل الذكاء الاصطناعي:</strong> سمعة العلامة <b>${brand}</b> ممتازة حالياً. يُنصح باستغلال هذا الزخم الإيجابي لإطلاق حملة علاقات عامة (PR Campaign) لزيادة الوعي بالمنتجات الجديدة، مع التركيز على نشر قصص نجاح العملاء في ولاية البيض.`;
+            } else {
+                rec.innerHTML = `<strong>تحليل الذكاء الاصطناعي:</strong> تم رصد مؤشرات سلبية حول <b>${brand}</b>. الخطة المقترحة: 1. تفعيل بروتوكول إدارة الأزمات. 2. الرد السريع والشفاف على الشكاوى في المنصات الاجتماعية. 3. إصدار بيان توضيحي لإدارة توقعات الجمهور.`;
+            }
+        }
+
+        function updateChart(pos, neu, neg) {
+            const ctx = document.getElementById('sentimentChart').getContext('2d');
+            
+            if(sentimentChartInstance) {
+                sentimentChartInstance.destroy();
+            }
+
+            sentimentChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['إيجابي', 'محايد', 'سلبي'],
+                    datasets: [{
+                        data: [pos, neu, neg],
+                        backgroundColor: [
+                            '#10b981', // Success
+                            '#e2e8f0', // Neutral
+                            '#ef4444'  // Error
+                        ],
+                        borderWidth: 0,
+                        cutout: '70%'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { font: { family: 'Cairo' } } }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+
+```
